@@ -116,9 +116,7 @@ function createCard(project) {
         onclick: () => openProject(project.id, true),
     }, el("div", { className: "card-media" }, thumb, wideThumb,
         el("span", { className: "card-label" },
-            el("span", { className: "card-title" }, project.title),
-            // Always present (blank if there's no subtitle) so every box is the same height
-            el("span", { className: "card-subtitle" }, project.subtitle || " "))));
+            el("span", { className: "card-title" }, project.title))));
 
     if (thumb.tagName === "VIDEO") playOnHover(card, thumb);
     return card;
@@ -143,8 +141,7 @@ function renderHero() {
     }, createMedia(project.banner || project.wideThumbnail || project.thumbnail, { eager: true, decorative: true }),
         el("span", { className: "hero-label" },
             el("span", { className: "hero-kicker" }, "Featured project"),
-            el("span", { className: "hero-title" }, project.title),
-            project.subtitle && el("span", { className: "hero-subtitle" }, project.subtitle))));
+            el("span", { className: "hero-title" }, project.title))));
 }
 
 // With 3 per row, a short last row would leave empty space. Instead, some cards become wide
