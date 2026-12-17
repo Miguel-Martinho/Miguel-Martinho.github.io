@@ -19,6 +19,7 @@
     tags        tools / skills, shown as chips (optional)
     thumbnail   what the card in the grid shows: image("…") or video("…")
     wideThumbnail  optional 16:9 picture used when the card is shown wide (2 slots)
+    thumbnailZoom  optional, e.g. 1.06: zooms the card pictures in to crop off a border baked into the image
     media       pictures in the project: image("…", "optional caption") or video("…")
     description list of paragraphs
     links       optional buttons: { label, url }
@@ -109,6 +110,7 @@ const PROJECTS = [
     tags: ["Models", "Textures", "Renders"],
     thumbnail: image("vertex-guild-first/box-01.webp"),
     wideThumbnail: image("vertex-guild-first/box-01.webp"),
+    thumbnailZoom: 1.06, // box-01 has a white outline around it
     media: [
       image("vertex-guild-first/box-01.webp"),
       image("vertex-guild-first/box-02.webp"),

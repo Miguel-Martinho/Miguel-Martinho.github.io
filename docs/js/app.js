@@ -59,7 +59,15 @@ function createMedia(item, { eager = false, decorative = false } = {}) {
     return el("img", { src: item.src, alt: label, decoding: "async", loading: eager ? null : "lazy" });
 }
 
-const thumbnailOf = project => createMedia(project.thumbnail || project.media[0], { decorative: true });
+// A project's card pictures, zoomed in by thumbnailZoom if it has one.
+// Uses transform, so the hover zoom (the scale property) still adds on top.
+function thumbnailMedia(project, item) {
+    const media = createMedia(item, { decorative: true });
+    if (project.thumbnailZoom) media.style.transform = `scale(${project.thumbnailZoom})`;
+    return media;
+}
+
+const thumbnailOf = project => thumbnailMedia(project, project.thumbnail || project.media[0]);
 
 function play(video) {
     if (!reducedMotion) video.play().catch(() => {});
@@ -107,8 +115,7 @@ function createCard(project) {
     const thumb = thumbnailOf(project);
     thumb.classList.add("thumb-square");
     // Shown instead of the square thumbnail when layoutGrids() makes this card wide
-    const wideThumb = project.wideThumbnail &&
-        createMedia(project.wideThumbnail, { decorative: true });
+    const wideThumb = project.wideThumbnail && thumbnailMedia(project, project.wideThumbnail);
     wideThumb?.classList.add("thumb-wide");
 
     const card = el("button", {
