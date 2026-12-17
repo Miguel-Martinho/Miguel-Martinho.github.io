@@ -138,10 +138,11 @@ function renderHero() {
     hero.append(el("button", {
         className: "hero-card", type: "button", "aria-label": `Open project: ${project.title}`,
         onclick: () => openProject(project.id, true),
-    }, createMedia(project.banner || project.wideThumbnail || project.thumbnail, { eager: true, decorative: true }),
-        el("span", { className: "hero-label" },
-            el("span", { className: "hero-kicker" }, "Featured project"),
-            el("span", { className: "hero-title" }, project.title))));
+    }, el("span", { className: "hero-media" },
+        createMedia(project.banner || project.wideThumbnail || project.thumbnail, { eager: true, decorative: true }),
+        // Same label as the grid cards
+        el("span", { className: "card-label" },
+            el("span", { className: "card-title" }, project.title)))));
 }
 
 // With 3 per row, a short last row would leave empty space. Instead, some cards become wide

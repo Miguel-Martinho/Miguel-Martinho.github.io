@@ -11,7 +11,7 @@
          MINOR (1.x.0) new feature, e.g. the project view, Portfolio/Experiences, wide cards, the featured banner
          PATCH (1.4.x) fixes and new content
          Tiny style tweaks (a shadow, a colour) don't need a new number: browsers pick them up within about 10 minutes. -->
-    <link rel="stylesheet" href="css/styles.css?v=1.4.1">
+    <link rel="stylesheet" href="css/styles.css?v=1.4.2">
 </head>
 <body>
     <a class="skip-link" href="#portfolio">Skip to content</a>
@@ -37,11 +37,10 @@
 
         <main class="content">
             <!-- Cards are generated from js/projects.js into the grid matching each project's category -->
-            <!-- Big banner for the project marked featured in js/projects.js -->
-            <section id="hero" class="hero" aria-label="Featured project"></section>
-
             <section id="portfolio" class="section">
                 <h2 class="section-title">Portfolio</h2>
+                <!-- Big banner for the project marked featured in js/projects.js -->
+                <div id="hero" class="hero"></div>
                 <div class="project-grid" data-category="portfolio"></div>
             </section>
 
@@ -114,8 +113,8 @@
         <symbol id="icon-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
     </svg>
 
-    <script src="js/projects.js?v=1.4.1"></script>
-    <script src="js/app.js?v=1.4.1"></script>
+    <script src="js/projects.js?v=1.4.2"></script>
+    <script src="js/app.js?v=1.4.2"></script>
 
 </body>
 </html>
