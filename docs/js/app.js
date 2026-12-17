@@ -127,9 +127,24 @@ function createCard(project) {
 // Each grid (Portfolio, Experiences) shows the projects whose category matches its data-category
 function renderGrids() {
     document.querySelectorAll(".project-grid[data-category]").forEach(grid => {
-        grid.append(...PROJECTS.filter(p => p.category === grid.dataset.category).map(createCard));
+        grid.append(...PROJECTS.filter(p => p.category === grid.dataset.category && !p.featured).map(createCard));
     });
     layoutGrids();
+}
+
+// The featured project fills the big banner at the top of the page
+function renderHero() {
+    const hero = $("hero");
+    const project = openProjects.find(p => p.featured);
+    if (!project) return hero.remove();
+    hero.append(el("button", {
+        className: "hero-card", type: "button", "aria-label": `Open project: ${project.title}`,
+        onclick: () => openProject(project.id, true),
+    }, createMedia(project.banner || project.wideThumbnail || project.thumbnail, { eager: true, decorative: true }),
+        el("span", { className: "hero-label" },
+            el("span", { className: "hero-kicker" }, "Featured project"),
+            el("span", { className: "hero-title" }, project.title),
+            project.subtitle && el("span", { className: "hero-subtitle" }, project.subtitle))));
 }
 
 // With 3 per row, a short last row would leave empty space. Instead, some cards become wide
@@ -379,6 +394,7 @@ function trackActiveSection() {
 // ---------- Start ----------
 
 $("year").textContent = new Date().getFullYear();
+renderHero();
 renderGrids();
 trackActiveSection();
 syncWithUrl();

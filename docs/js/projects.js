@@ -23,6 +23,8 @@
     description list of paragraphs
     links       optional buttons: { label, url }
     comingSoon  true = card is shown greyed out and can't be opened yet
+    featured    true = shown as the big banner at the top of the page instead of in its grid
+    banner      wide picture for the banner (falls back to wideThumbnail)
 */
 
 const image = (file, caption) => ({ type: "image", src: `assets/projects/${file}`, caption });
@@ -57,8 +59,9 @@ const PROJECTS = [
   {
     id: "vertex-guild-final",
     category: "portfolio",
-    title: "Vertex Guild · Final",
-    subtitle: "Corridor",
+    featured: true,
+    title: "Unreal Engine Corridor",
+    subtitle: "Vertex Guild · Final project",
     year: "",
     role: "",
     tags: ["Models", "Textures", "Shaders"],
@@ -83,8 +86,8 @@ const PROJECTS = [
   {
     id: "vertex-guild-3-prop",
     category: "portfolio",
-    title: "Vertex Guild · 3 Prop",
-    subtitle: "Sword & Crown",
+    title: "Game-Ready Sword PBR",
+    subtitle: "Vertex Guild · Sword & Crown",
     year: "",
     role: "",
     tags: ["Models", "Textures", "Renders"],
@@ -99,8 +102,8 @@ const PROJECTS = [
   {
     id: "vertex-guild-first",
     category: "portfolio",
-    title: "Vertex Guild · First Project",
-    subtitle: "Apothecary Box",
+    title: "Apothecary Box Prop",
+    subtitle: "Vertex Guild · First project",
     year: "",
     role: "",
     tags: ["Models", "Textures", "Renders"],

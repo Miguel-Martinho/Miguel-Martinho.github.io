@@ -5,18 +5,24 @@
 }
 
 :root {
-    /* Warm olive palette: every colour shares the background's yellow-green hue */
-    --page-bg: #838663;   /* page background */
-    --grid-minor: rgba(253, 255, 220, .08); /* blueprint grid lines on the page background */
-    --grid-major: rgba(253, 255, 220, .14);
-    --cream: #fdffdc;     /* light text on dark, info panel, labels */
-    --surface: #e7e6c6;   /* sidebar and content panels */
-    --surface-dark: #d8d6b2; /* stripes on "coming soon" cards */
-    --chip: #f4f2d3;      /* menu buttons, section titles, tags */
-    --frame: #a9ab87;     /* border around each project card */
-    --focus: #5c5f42;     /* keyboard focus outline */
-    --ink: #2f3124;       /* main text */
-    --ink-soft: #66684f;  /* secondary text */
+    /* Dark olive palette: near-black page so the artwork pops, warm cream text */
+    --page-bg: #15160f;   /* page background */
+    --grid-minor: rgba(253, 255, 220, .025); /* blueprint grid lines on the page background */
+    --grid-major: rgba(253, 255, 220, .05);
+    --surface: #1e1f16;   /* sidebar and content panels */
+    --surface-dark: #26271c; /* stripes on "coming soon" cards */
+    --chip: #2a2c20;      /* menu buttons, section titles */
+    --frame: #2a2c20;     /* border around each project card */
+    --text: #ecebd0;      /* main text on the dark page */
+    --text-soft: #a3a487; /* secondary text on the dark page */
+    --focus: #d4d79a;     /* keyboard focus outline */
+
+    /* Light colours: the project info panel, and buttons on the dark page */
+    --cream: #fdffdc;
+    --paper-chip: #f4f2d3; /* tags in the info panel */
+    --paper-line: #e7e6c6; /* divider in the info panel */
+    --ink: #2f3124;       /* text on light backgrounds */
+    --ink-soft: #66684f;
     --white: #ffffff;
 
     /* Project viewer (dark) */
@@ -45,7 +51,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body {
     margin: 0;
     font-family: var(--font);
-    color: var(--ink);
+    color: var(--text);
     /* Blueprint grid: a strong line every 120px over fine lines every 24px */
     background-color: var(--page-bg);
     background-image:
@@ -95,6 +101,19 @@ button { font: inherit; color: inherit; }
     min-height: 100vh;
 }
 
+/* ---------- Startup fade ---------- */
+
+/* The sidebar fades in, then the page content rises in one block after another */
+.sidebar { animation: fade-in 1.2s ease both; }
+.content > * { animation: rise-in 1.6s ease both; }
+.content > :nth-child(1) { animation-delay: .3s; }
+.content > :nth-child(2) { animation-delay: .6s; }
+.content > :nth-child(n + 3) { animation-delay: .9s; }
+
+@keyframes rise-in {
+    from { opacity: 0; translate: 0 16px; }
+}
+
 /* ---------- Sidebar ---------- */
 
 .sidebar {
@@ -128,7 +147,7 @@ button { font: inherit; color: inherit; }
 
 .profile-text { display: flex; flex-direction: column; }
 .profile-name { font-size: 1.6rem; line-height: 1.2; }
-.profile-role { font-size: 1rem; color: var(--ink-soft); }
+.profile-role { font-size: 1rem; color: var(--text-soft); }
 
 .nav {
     display: flex;
@@ -149,9 +168,9 @@ button { font: inherit; color: inherit; }
     font-size: 1.5rem;
     text-align: center;
     text-decoration: none;
-    transition: background-color .2s, translate .2s, box-shadow .2s;
+    transition: background-color .2s, color .2s, translate .2s, box-shadow .2s;
 }
-.nav-link.active { background: var(--ink); color: var(--cream); }
+.nav-link.active { background: var(--cream); color: var(--ink); }
 
 /* ---------- Content ---------- */
 
@@ -205,17 +224,71 @@ button { font: inherit; color: inherit; }
     padding: 10px 22px;
     font-size: 1.1rem;
     text-decoration: none;
-    color: var(--cream);
-    background: var(--ink);
-    border: 2px solid var(--ink);
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid var(--cream);
     border-radius: var(--pill);
     transition: translate .2s, box-shadow .2s;
 }
-.button-ghost { color: var(--ink); background: transparent; }
+.button-ghost { color: var(--text); background: transparent; }
+/* Buttons inside the light info panel */
+.viewer-info .button { color: var(--cream); background: var(--ink); border-color: var(--ink); }
 
 .footer {
-    color: var(--cream); /* sits straight on the page background */
+    color: var(--text-soft);
     text-align: center;
+}
+
+/* ---------- Featured banner ---------- */
+
+.hero { margin: 0 0 64px; }
+
+.hero-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    max-height: 72vh;
+    padding: 0;
+    overflow: hidden;
+    color: var(--white);
+    text-align: left;
+    background: var(--surface);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+}
+.hero-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale .6s ease;
+}
+/* Text bottom-left over a dark fade, so it reads on any picture */
+.hero-label {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(20px, 4vw, 48px);
+    padding-top: 100px;
+    background: linear-gradient(to top, rgba(10, 11, 7, .85), rgba(10, 11, 7, .4) 55%, transparent);
+}
+.hero-kicker {
+    font-size: clamp(.7rem, .9vw, .85rem);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .8;
+}
+.hero-title { font-size: clamp(1.6rem, 3.6vw, 3rem); line-height: 1.05; }
+.hero-subtitle { font-size: clamp(.9rem, 1.3vw, 1.15rem); opacity: .85; }
+.hero-card:focus-visible { outline-offset: 4px; }
+
+@media (max-width: 560px) {
+    .hero-card { aspect-ratio: 4 / 3; }
+    .hero-label { padding-top: 60px; }
 }
 
 /* ---------- Project grid ---------- */
@@ -228,8 +301,8 @@ button { font: inherit; color: inherit; }
     --card-width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
     /* The same width in container units, so text inside a card can scale with a square card's size */
     --square: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
-    /* Green border around each picture: 5% of a square card, the same on square and wide cards */
-    --frame-size: calc(var(--square) * .05);
+    /* Border around each picture: 2% of a square card, the same on square and wide cards */
+    --frame-size: calc(var(--square) * .02);
     container-type: inline-size;
     display: flex;
     flex-wrap: wrap;
@@ -336,7 +409,7 @@ button { font: inherit; color: inherit; }
     border-radius: var(--pill);
 }
 .badge { justify-self: center; color: var(--ink-soft); background: var(--cream); }
-.tags li { background: var(--chip); }
+.tags li { background: var(--paper-chip); }
 
 /* ---------- Hover effects (mouse only; phones don't hover) ---------- */
 
@@ -351,6 +424,12 @@ button { font: inherit; color: inherit; }
     .card:hover .card-label { opacity: 0; translate: 0 8px; }
 
     .icon-button:hover { scale: 1.08; }
+
+    .hero-card:hover img { scale: 1.03; }
+
+    /* The banner shows only the picture until hovered (always visible on touch screens) */
+    .hero-label { opacity: 0; translate: 0 8px; transition: opacity .3s ease, translate .3s ease; }
+    .hero-card:is(:hover, :focus-visible) .hero-label { opacity: 1; translate: 0 0; }
 }
 
 /* ---------- Project viewer (ArtStation-style) ---------- */
@@ -469,7 +548,7 @@ button { font: inherit; color: inherit; }
     margin: 32px 0 12px;
     padding-top: 20px;
     font-size: 1.2rem;
-    border-top: 2px solid var(--surface);
+    border-top: 2px solid var(--paper-line);
 }
 
 .more-grid {
@@ -537,7 +616,7 @@ button { font: inherit; color: inherit; }
     top: 22px;
     right: 22px;
     z-index: 5;
-    background: var(--surface);
+    background: var(--paper-line);
     box-shadow: none;
 }
 
